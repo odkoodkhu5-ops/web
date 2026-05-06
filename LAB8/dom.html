@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Бүртгэл</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef2f7;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .form {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        input {
+            width: 270px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        input:focus {
+            border-color: #4f46e5;
+            outline: none;
+        }
+
+        button {
+            width: 293px;
+            padding: 10px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .table {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(220, 138, 138, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-color: #4f46e5;
+        }
+
+        th {
+            background: #111827;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .del {
+            background: red;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form">
+            <h3>Бүртгэл</h3>
+
+            <input id="ovog" placeholder="Овог">
+            <input id="ner" placeholder="Нэр">
+            <input id="nas" placeholder="Нас">
+
+            <button onclick="burtgeh()">Бүртгэх</button>
+        </div>
+
+        <div class="table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Овог</th>
+                        <th>Нэр</th>
+                        <th>Нас</th>
+                        <th>Үйлдэл</th>
+                    </tr>
+                </thead>
+
+                <tbody id="list"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+
+        /* ===== ENTER CONTROL (FIXED) ===== */
+        const inputs = document.querySelectorAll("input");
+
+        inputs.forEach((input, index) => {
+            input.addEventListener("keydown", function (e) {
+
+                if (e.key === "Enter") {
+                    e.preventDefault();
+
+                    // last input → submit
+                    if (index === inputs.length - 1) {
+                        burtgeh();
+                    } else {
+                        inputs[index + 1].focus();
+                    }
+                }
+            });
+        });
+
+        /* ===== REGISTER ===== */
+        function burtgeh() {
+            let ov = document.getElementById("ovog").value;
+            let ner = document.getElementById("ner").value;
+            let nas = document.getElementById("nas").value;
+
+            if (!ov || !ner || !nas) {
+                alert("Бүгдийг бөглөнө үү!");
+                return;
+            }
+
+            let tr = document.createElement("tr");
+
+            tr.innerHTML = `
+        <td></td>
+        <td>${ov}</td>
+        <td>${ner}</td>
+        <td>${nas}</td>
+        <td><button class="del" onclick="ustgah(this)">Устгах</button></td>
+    `;
+
+            document.getElementById("list").appendChild(tr);
+
+            updateNumber();
+
+            document.getElementById("ovog").value = "";
+            document.getElementById("ner").value = "";
+            document.getElementById("nas").value = "";
+
+            document.getElementById("ovog").focus();
+        }
+
+        /* ===== DELETE ===== */
+        function ustgah(btn) {
+            btn.closest("tr").remove();
+            updateNumber();
+        }
+
+        /* ===== NUMBER FIX ===== */
+        function updateNumber() {
+            let rows = document.querySelectorAll("#list tr");
+
+            rows.forEach((row, i) => {
+                row.children[0].innerText = i + 1;
+            });
+        }
+    </script>
+
+</body>
+
+</html>

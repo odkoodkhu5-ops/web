@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shagai Horse Racing Ultra</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at top, #7dd3fc, #0f172a);
+            color: white;
+            min-height: 100vh
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+        .playerCard {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px 10px;
+            margin: 6px 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.35s;
+            overflow: hidden;
+            font-size: 14px
+        }
+
+        .playerCard.active {
+            transform: scale(1.04);
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.6)
+        }
+
+        .playerTop {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .playerIcon {
+            font-size: 18px
+        }
+
+        .playerInput {
+            flex: 1;
+            padding: 4px 6px;
+            font-size: 13px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Orbitron', sans-serif
+        }
+
+        .playerInput::placeholder {
+            color: rgba(255, 255, 255, 0.4)
+        }
+
+        .playerScore {
+            font-size: 12px;
+            opacity: 0.8
+        }
+
+        .panel {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .shagaiBox {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+            perspective: 1000px
+        }
+
+        .shagai {
+            font-size: 44px;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-block
+        }
+
+        .spin {
+            animation: spin3d 1s ease
+        }
+
+        @keyframes spin3d {
+            0% {
+                transform: rotateX(0) rotateY(0) scale(1)
+            }
+
+            50% {
+                transform: rotateX(360deg) rotateY(180deg) scale(1.3)
+            }
+
+            100% {
+                transform: rotateX(720deg) rotateY(360deg) scale(1)
+            }
+        }
+
+        .board {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 20px
+        }
+
+        .track {
+            display: flex;
+            margin: 8px 0
+        }
+
+        .cell {
+            width: 35px;
+            height: 26px;
+            margin: 2px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            position: relative
+        }
+
+        .start {
+            background: #22c55e
+        }
+
+        .finish {
+            background: repeating-linear-gradient(45deg, #000, #000 5px, #fff 5px, #fff 10px)
+        }
+
+        .horse {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px
+        }
+
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: orange;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            font-family: 'Orbitron', sans-serif
+        }
+
+        .progress {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .bar {
+            height: 100%;
+            background: limegreen
+        }
+
+        select {
+            padding: 4px 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-family: 'Orbitron', sans-serif
+        }
+
+        select option {
+            background: #0f172a
+        }
+
+        .name-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            margin-bottom: 4px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div>🐎 SHAGAI HORSE RACING ULTRA</div>
+            <div class="panel">
+                Тоглогч:
+                <select id="count" onchange="init()">
+                    <option>2</option>
+                    <option>3</option>
+                    <option selected>4</option>
+                </select>
+                <span id="turn"></span>
+            </div>
+        </div>
+
+        <div id="players"></div>
+
+        <div class="shagaiBox" id="shagaiBox">
+            <div class="shagai">🐎</div>
+            <div class="shagai">🐪</div>
+            <div class="shagai">🐑</div>
+            <div class="shagai">🐐</div>
+        </div>
+
+        <div style="text-align:center">
+            <button onclick="roll()">🎲 ШАГАЙ ОРХИХ</button>
+        </div>
+
+        <div class="board" id="board"></div>
+    </div>
+
+    <script>
+        let max = 30, players = 4, pos = [], turn = 0;
+        const icons = ["🔴", "🔵", "🟢", "🟡"];
+        const faces = ["🐎", "🐪", "🐑", "🐐"];
+        const defaultNames = ["Тоглогч 1", "Тоглогч 2", "Тоглогч 3", "Тоглогч 4"];
+
+        function init() {
+            players = parseInt(document.getElementById('count').value);
+            pos = Array(players).fill(0);
+            turn = 0;
+            let p = document.getElementById('players');
+            p.innerHTML = '';
+
+            for (let i = 0; i < players; i++) {
+                let existingVal = '';
+                let existingInput = document.getElementById('p' + i);
+                if (existingInput) existingVal = existingInput.value;
+
+                let card = document.createElement('div');
+                card.className = 'playerCard';
+                card.id = 'card' + i;
+
+                let top = document.createElement('div');
+                top.className = 'playerTop';
+
+                let icon = document.createElement('div');
+                icon.className = 'playerIcon';
+                icon.innerText = icons[i];
+
+                let input = document.createElement('input');
+                input.className = 'playerInput';
+                input.placeholder = 'Нэрээ оруулна уу...';
+                input.id = 'p' + i;
+                input.value = existingVal;
+                input.maxLength = 20;
+                input.addEventListener('input', () => draw());
+
+                top.appendChild(icon);
+                top.appendChild(input);
+                card.appendChild(top);
+
+                let score = document.createElement('div');
+                score.className = 'playerScore';
+                score.id = 'score' + i;
+                card.appendChild(score);
+
+                p.appendChild(card);
+            }
+            draw();
+        }
+
+        function getName(i) {
+            let input = document.getElementById('p' + i);
+            let val = input ? input.value.trim() : '';
+            return val !== '' ? val : defaultNames[i];
+        }
+
+        function animateShagai(results) {
+            let dices = document.querySelectorAll('.shagai');
+            dices.forEach((d, i) => {
+                d.classList.remove('spin');
+                void d.offsetWidth;
+                d.classList.add('spin');
+                setTimeout(() => { d.innerText = faces[results[i]]; }, 350);
+            });
+        }
+
+        function roll() {
+            let results = [];
+            for (let i = 0; i < 4; i++) results.push(Math.floor(Math.random() * 4));
+            animateShagai(results);
+            let move = results.filter(x => x === 0).length;
+            let next = pos[turn] + move;
+
+            for (let i = 0; i < players; i++) {
+                if (i != turn && pos[i] == next) pos[i] = 0;
+            }
+
+            if (next >= max) {
+                pos[turn] = max;
+                setTimeout(() => {
+                    alert(getName(turn) + ' ЯЛАЛТ БАЙГУУЛАВ 🏆');
+                    init();
+                }, 300);
+                draw();
+                return;
+            }
+
+            pos[turn] = next;
+            if (move != 4) turn = (turn + 1) % players;
+            draw();
+        }
+
+        function draw() {
+            let b = document.getElementById('board');
+            b.innerHTML = '';
+
+            for (let p2 = 0; p2 < players; p2++) {
+                let label = document.createElement('div');
+                label.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:10px';
+                let badge = document.createElement('span');
+                badge.className = 'name-badge';
+                badge.innerText = icons[p2] + ' ' + getName(p2);
+                label.appendChild(badge);
+
+                let row = document.createElement('div');
+                row.className = 'track';
+
+                for (let i = 0; i <= max; i++) {
+                    let c = document.createElement('div');
+                    c.className = 'cell';
+                    if (i == 0) c.classList.add('start');
+                    if (i == max) c.classList.add('finish');
+                    if (pos[p2] == i) {
+                        let h = document.createElement('div');
+                        h.className = 'horse';
+                        h.innerText = icons[p2] + '🐎';
+                        c.appendChild(h);
+                    }
+                    row.appendChild(c);
+                }
+
+                let pr = document.createElement('div');
+                pr.className = 'progress';
+                let fill = document.createElement('div');
+                fill.className = 'bar';
+                fill.style.width = (pos[p2] / max * 100) + '%';
+                pr.appendChild(fill);
+
+                b.appendChild(label);
+                b.appendChild(pr);
+                b.appendChild(row);
+            }
+
+            for (let i = 0; i < players; i++) {
+                let card = document.getElementById('card' + i);
+                if (!card) continue;
+                if (i === turn) card.classList.add('active');
+                else card.classList.remove('active');
+                document.getElementById('score' + i).innerText =
+                    getName(i) + ' : ' + pos[i] + ' / ' + max;
+            }
+
+            document.getElementById('turn').innerText = '⬅ ' + getName(turn);
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

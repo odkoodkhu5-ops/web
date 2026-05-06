@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Anilog - Sign Up</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8b0000, #ff3b3b);
+        }
+
+        .wrapper {
+            display: flex;
+            width: 900px;
+            height: 660px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .image {
+            width: 50%;
+            background: url("https://i.pinimg.com/736x/ab/d5/cc/abd5ccb9c69f868f3d79749ed31d1ebe.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .logo {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #ff2e63;
+            }
+
+            to {
+                text-shadow:
+                    0 0 10px #ff2e63,
+                    0 0 20px #ff2e63,
+                    0 0 40px #ff2e63;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #a90000;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input,
+        select {
+            width: 374px;
+            height: 44px;
+            padding: 0 12px;
+            margin: 8px 25px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row select {
+            flex: 1;
+            width: 100%;
+        }
+
+        button {
+            height: 45px;
+            width: 400px;
+            padding: 12px;
+            margin: 12px 25px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: scale(1.03);
+        }
+
+        p {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="image"></div>
+        <div class="container">
+            <h1 class="logo">Anilog</h1>
+            <h2>Sign Up</h2>
+            <form>
+                <input type="text" placeholder="Username" required>
+                <input type="tel" placeholder="Phone number" required>
+                <input type="date" required>
+                <div class="row">
+                    <select required>
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                    <select required>
+                        <option value="">Select Country</option>
+                        <option>Mongolia</option>
+                        <option>USA</option>
+                        <option>South Korea</option>
+                        <option>Japan</option>
+                        <option>Germany</option>
+                    </select>
+                </div>
+                <input type="password" placeholder="Password" required>
+
+                <input type="password" placeholder="Confirm Password" required>
+
+                <button>Register</button>
+
+            </form>
+
+            <p>Already have account? <a href="login.html">Login</a></p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

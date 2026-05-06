@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard SPA</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            min-height: 100vh;
+            background: #111827;
+            color: white;
+            padding: 20px;
+        }
+
+        .sidebar li {
+            list-style: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .sidebar li:hover {
+            background: #374151;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+
+        /* PAGES */
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* Charts */
+        .chart-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .progress {
+            background: #e5e7eb;
+            border-radius: 5px;
+            height: 8px;
+            margin: 5px 0 15px;
+        }
+
+        .progress div {
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bottom {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li onclick="showPage('home')">Home</li>
+            <li onclick="showPage('analytics')">Analytics</li>
+        </ul>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- HOME -->
+        <div id="home" class="page active">
+            <h2>Home Page</h2>
+            <p>Welcome 👋</p>
+        </div>
+
+        <!-- ANALYTICS -->
+        <div id="analytics" class="page">
+            <h2>📊 Analytics Dashboard</h2>
+
+            <!-- Cards -->
+            <div class="cards">
+                <div class="card">Users: 2.2k</div>
+                <div class="card">Sessions: 3.8k</div>
+                <div class="card">Bounce: 24%</div>
+                <div class="card">Duration: 1 min</div>
+            </div>
+
+            <!-- Line Chart -->
+            <div class="chart-box">
+                <canvas id="lineChart"></canvas>
+            </div>
+
+            <!-- Bottom -->
+            <div class="bottom">
+
+                <div class="box">
+                    <h4>Visitors by Browser</h4>
+                    Chrome 82%
+                    <div class="progress">
+                        <div style="width:82%"></div>
+                    </div>
+
+                    Firefox 70%
+                    <div class="progress">
+                        <div style="width:70%"></div>
+                    </div>
+
+                    Safari 76%
+                    <div class="progress">
+                        <div style="width:76%"></div>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <h4>Visitor Source</h4>
+                    <canvas id="pieChart"></canvas>
+                </div>
+
+                <div class="box">
+                    <h4>User Activity</h4>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll(".page").forEach(p => {
+                p.classList.remove("active");
+            });
+
+            document.getElementById(id).classList.add("active");
+
+            // Chart redraw fix
+            if (id === "analytics") loadCharts();
+        }
+
+        let chartsLoaded = false;
+
+        function loadCharts() {
+            if (chartsLoaded) return;
+            chartsLoaded = true;
+
+            new Chart(document.getElementById("lineChart"), {
+                type: "line",
+                data: {
+                    labels: ["Jan1", "Jan2", "Jan3", "Jan4", "Jan5", "Jan6", "Jan7"],
+                    datasets: [{
+                        label: "Users",
+                        data: [120, 90, 150, 80, 100, 140, 110],
+                        borderWidth: 2,
+                        fill: false
+                    }]
+                }
+            });
+
+            new Chart(document.getElementById("pieChart"), {
+                type: "doughnut",
+                data: {
+                    labels: ["Social", "Direct", "Others"],
+                    datasets: [{
+                        data: [40, 35, 25]
+                    }]
+                }
+            });
+
+            new Chart(document.getElementById("barChart"), {
+                type: "bar",
+                data: {
+                    labels: ["Jan", "Feb", "Mar", "Apr", "May"],
+                    datasets: [{
+                        label: "Users",
+                        data: [30, 50, 40, 60, 45]
+                    }]
+                }
+            });
+        }
+    </script>
+
+</body>
+
+</html>

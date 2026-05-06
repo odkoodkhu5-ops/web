@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Anilog - Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #8b0000, #ff3b3b);
+        }
+
+        .wrapper {
+            display: flex;
+            width: 900px;
+            height: 520px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px #ff2e63;
+            }
+
+            to {
+                text-shadow:
+                    0 0 10px #ff2e63,
+                    0 0 20px #ff2e63,
+                    0 0 40px #ff2e63;
+            }
+        }
+
+        .image {
+            width: 50%;
+            background: url("https://i.pinimg.com/736x/ab/d5/cc/abd5ccb9c69f868f3d79749ed31d1ebe.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .container {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #a90000;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 374px;
+            padding: 12px;
+            margin: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        button {
+            width: 400px;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 12px 15px;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: scale(1.03);
+        }
+
+        .forgot {
+            text-align: right;
+            margin: 5px 13px;
+        }
+
+        .forgot a {
+            font-size: 13px;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <div class="image"></div>
+
+        <div class="container">
+
+            <h1 class="logo">Anilog</h1>
+            <h2>Login</h2>
+
+            <form>
+
+                <input type="text" placeholder="Username or Phone number" required>
+
+                <input type="password" placeholder="Password" required>
+                <div class="forgot">
+                    <a href="forgot-password.html">Forgot Password?</a>
+                </div>
+                <button>Login</button>
+
+            </form>
+
+            <p>Don't have account? <a href="signup.html">Sign Up</a></p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

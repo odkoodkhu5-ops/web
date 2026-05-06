@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Layout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        .header {
+            background: #00bfff;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+
+        .header a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 180px;
+            height: 45px;
+            background: lime;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* DEFAULT = MOBILE */
+        .main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slidebar {
+            background: #9d9d9d;
+            padding: 20px;
+        }
+
+        .slidebar img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .content {
+            height: 300px;
+            background: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .footer {
+            background: green;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* 💻 LAPTOP */
+        @media (min-width: 601px) {
+            .main {
+                display: grid;
+                grid-template-columns: 50% 50%;
+            }
+
+            .footer {
+                grid-column: 1 / 3;
+            }
+        }
+
+        /* 🖥 DESKTOP */
+        @media (min-width:1025px) {
+            .main {
+                grid-template-columns: 30% 70%;
+                grid-template-rows: 1fr auto;
+                height: auto;
+            }
+
+            .slidebar {
+                grid-row: 1 / 3;
+            }
+
+            .footer {
+                grid-column: 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="web1-1.html" target="content"><button>Nuur huudas</button></a>
+        <a href="photos.html" target="content"><button>Zurag</button></a>
+        <a href="videos.html" target="content"><button>Bichleg</button></a>
+        <a href="map.html" target="content"><button>Gazriin zurag</button></a>
+    </div>
+
+    <div class="main">
+
+        <div class="slidebar">
+            <img src="https://cdn.pixabay.com/photo/2018/01/14/23/12/nature-3082832_960_720.jpg">
+
+            <h3>Хувийн мэдээлэл</h3>
+            <p><b>Нэр:</b> Одхүү Одням</p>
+            <p><b>Сонирхол:</b> Running</p>
+            <p><b>Мэргэжил:</b> Программ хангамж</p>
+
+            <hr>
+
+            <h4>Холбоо барих</h4>
+            <p>📧 odnyam@email.com</p>
+            <p>📞 99112233</p>
+        </div>
+
+        <div class="content">
+            <iframe name="content" src="web1-1.html"></iframe>
+        </div>
+
+        <div class="footer">
+            <p>📍 Baynzurkh duureg, 3r khoroo</p>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
